@@ -1,0 +1,1 @@
+{"name":"qws-okyanus","private":true,"type":"module","scripts":{"build":"esbuild kaynak/ana.js --bundle --minify --format=esm --target=es2020 --outfile=ana.js","dev":"node arac/sunucu.mjs"},"dependencies":{"esbuild":"^0.28.2","three":"^0.188.0"}}

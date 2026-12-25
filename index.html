@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>qws · Projeler</title>
+<meta name="description" content="qws'nin projeleri tek yerde: F3P Salon oyunu, F3P okul ekranı ve Element Çarkı. Hepsi burada açılır.">
+<meta name="theme-color" content="#050B18">
+<meta property="og:title" content="qws · Projeler">
+<meta property="og:description" content="Oyunu oyna, yayını izle, çarkı çevir. Hepsi tek sitede.">
+<link rel="icon" href="varlik/logo.svg" type="image/svg+xml">
+<link rel="preload" href="varlik/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#f3p-salon">Projelere geç</a>
+<canvas id="deniz" aria-hidden="true"></canvas>
+<main id="sayfa">
+  <section id="yuzey" class="durak">
+    <div class="ic">
+      <h1 id="baslik">Suyun altında üç proje var</h1>
+      <p>Aşağı in, beğendiğini aç. Oyun da yayın da burada, bu sayfanın içinde çalışır.</p>
+      <div class="dugmeler">
+        <button type="button" class="ana" data-ac="f3p-salon">F3P Salon'u oyna</button>
+        <a class="cam" href="#f3p-salon">Dal</a>
+      </div>
+    </div>
+  </section>
+  <div id="projeler"></div>
+</main>
+<nav id="derinlik" aria-label="Duraklar"><ol></ol><output id="metre" aria-hidden="true">0 m</output></nav>
+<div id="acik" role="dialog" aria-modal="true" aria-labelledby="acikAd" hidden>
+  <header>
+    <button type="button" id="geri">Geri</button>
+    <strong id="acikAd"></strong>
+    <span class="sag"><button type="button" id="gecis" hidden></button><button type="button" id="tam">Tam ekran</button></span>
+  </header>
+  <div id="cerceve"><p id="yukleniyor" role="status"></p></div>
+</div>
+<noscript><p style="position:relative;padding:2rem">Projeler: <a href="https://ashuraqws.github.io/f3p-salon/">F3P Salon</a>, <a href="https://ashuraqws.github.io/f3p-ekran/">F3P Ekran</a>, <a href="https://ashuraqws.github.io/kimyas/">Element Çarkı</a></p></noscript>
+<script type="module" src="ana.js"></script>
+</body>
+</html>
