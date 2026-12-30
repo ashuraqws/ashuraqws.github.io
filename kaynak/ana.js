@@ -27,7 +27,7 @@ baslikYaz(PROJELER.length); document.fonts?.ready.then(() => { olc(); kaydi(); }
 
 /* ---------- Gökyüzü ---------- */
 let gok = null;
-try { gok = sahneKur($('#gok'), { sakin, duraklar: [{}, ...PROJELER] }); } catch (e) { console.warn('3D açılamadı', e); document.documentElement.classList.add('yedek'); }
+try { gok = sahneKur($('#gok'), { sakin, duraklar: [{}, ...PROJELER] }); } catch (e) { console.warn('3D açılamadı', e); document.documentElement.classList.add('yedek'); $('#gok').replaceWith($('#gok').cloneNode()); }
 const konum = () => { const o = scrollY + innerHeight / 2, m = bolumler.map(b => b.offsetTop + b.offsetHeight / 2); if (o <= m[0]) return 0; for (let i = 1; i < m.length; i++) if (o < m[i]) { const k = (o - m[i - 1]) / (m[i] - m[i - 1]), e = k * k * (3 - 2 * k); return i - 1 + e; } return m.length - 1; };
 let secili = -1, imX = -999, imY = -999;
 function kaydi() {
@@ -59,7 +59,7 @@ async function goster({ p, panel }, hemen) {
   const f = el('iframe', { title: p.ad + (panel ? ' paneli' : ''), allow: 'fullscreen; gamepad; autoplay; accelerometer; gyroscope; clipboard-write; screen-wake-lock' }); f.src = adres(p, panel);
   const gec = setTimeout(() => { if (no === sira) yazi.replaceChildren('Beklenenden uzun sürdü. İnternetini kontrol et ya da ', el('a', { href: f.src, target: '_blank', rel: 'noopener' }, 'yeni sekmede aç')); }, 25000);
   f.onload = () => { clearTimeout(gec); if (no !== sira) return; f.classList.add('hazir'); f.focus(); };
-  if (kapali) { document.body.classList.add('dalis', 'kilit'); if (gok && !hemen) { gok.dal(i); await bekle(sakin ? 220 : 950); if (no !== sira) return; } pencere.hidden = false; pencere.offsetWidth; $('#sayfa').inert = $('#derinlik').inert = true; }
+  if (kapali) { document.body.classList.add('dalis', 'kilit'); $('#sayfa').inert = $('#derinlik').inert = true; if (gok && !hemen) { gok.dal(i); await bekle(sakin ? 220 : 950); if (no !== sira) return; } pencere.hidden = false; pencere.offsetWidth; }
   cerceve.append(f); pencere.classList.add('gor'); $('#geri').focus({ preventScroll: true });
   setTimeout(() => { if (no === sira) gok?.dur(); }, 400);
 }

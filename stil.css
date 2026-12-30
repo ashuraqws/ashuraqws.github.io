@@ -19,6 +19,7 @@ a{color:inherit}
 .durak{min-height:100vh;min-height:100svh;padding:0 var(--kenar);display:grid;align-items:center;margin-bottom:55vh}
 #projeler .durak:last-child{margin-bottom:0}
 .ic{max-width:30rem;position:relative}
+.ic:focus-within:has(:focus-visible){opacity:1!important}
 .sagda .ic{justify-self:end}
 #zirve{--f:clamp(2.5rem,5.6vw,5.4rem);}#zirve h1+p{margin-top:1.5rem}
 h1,h2{font-family:Anybody,Instrument,sans-serif;font-weight:760;line-height:.98;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:balance}
